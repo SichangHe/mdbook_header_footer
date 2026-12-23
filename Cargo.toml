@@ -22,6 +22,9 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 name = "mdbook-header-footer"
 path = "src/main.rs"
 
+[package.metadata.fmtm]
+include = ["docs"]
+
 [profile.release]
 lto = true
 opt-level = "s"

@@ -34,6 +34,16 @@ Draft chapters have no path and are not padded.
 cargo install --git https://github.com/SichangHe/mdbook_header_footer mdbook_header_footer
 ```
 
+## Formatting
+
+🤖 [fmtm] formats the Markdown in `docs/` before each commit, once per clone after:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+[fmtm]: https://github.com/SichangHe/fmtm
+
 ## Debugging
 
 We use [`tracing-subscriber` with the `env-filter`
