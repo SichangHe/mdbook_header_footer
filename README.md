@@ -36,7 +36,8 @@ cargo install --git https://github.com/SichangHe/mdbook_header_footer mdbook_hea
 
 ## Formatting
 
-🤖 [fmtm] formats the Markdown in `docs/` before each commit, once per clone after:
+🤖 [fmtm] formats the Markdown in `docs/` before each commit.
+To switch this on, run once in each clone:
 
 ```sh
 git config core.hooksPath .githooks
