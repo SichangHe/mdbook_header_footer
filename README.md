@@ -21,12 +21,17 @@ plus a newline prepended to the top of the chapter;
 all chapters will have a newline plus `Haha` appended to the bottom of
 the chapter.
 
+🤖 Set both `headers` and `footers`, using `[]` for none.
+The path matched is that of the chapter's Markdown file relative to the book's
+source directory, such as `notes/a.md`, not of the rendered HTML page.
+Draft chapters have no path and are not padded.
+
 ## Installation
 
-🤖 Install this fork from source:
+🤖 Install from source:
 
 ```sh
-cargo install --git https://github.com/SichangHe/mdbook_header_footer --locked mdbook_header_footer
+cargo install --git https://github.com/SichangHe/mdbook_header_footer mdbook_header_footer
 ```
 
 ## Debugging
