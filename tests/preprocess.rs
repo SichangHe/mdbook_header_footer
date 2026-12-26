@@ -48,6 +48,18 @@ fn preprocess(preprocessor_config: Value, book: &Value) -> Value {
 }
 
 #[test]
+fn matches_source_when_index_preprocessor_renames_readme() {
+    let config = json!({"header-footer": {
+        "headers": [{"regex": "^notes/README[.]md$", "padding": "Notes\n"}],
+        "footers": []
+    }});
+    let mut item = chapter("Notes", Some("notes/index.md"), "Body", vec![]);
+    item["Chapter"]["source_path"] = json!("notes/README.md");
+    let output = preprocess(config, &json!({"items": [item]}));
+    assert_eq!(output["items"][0]["Chapter"]["content"], "Notes\nBody");
+}
+
+#[test]
 fn pads_matching_chapters_at_every_depth() {
     let config = json!({"header-footer": {
         "headers": [

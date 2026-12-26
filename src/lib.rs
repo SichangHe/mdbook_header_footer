@@ -35,6 +35,7 @@ fn all_chapter_records<'a>(items: &'a mut [BookItem], accumulator: &mut Vec<Chap
             name,
             content,
             path,
+            source_path,
             sub_items,
             ..
         }) = item
@@ -42,7 +43,11 @@ fn all_chapter_records<'a>(items: &'a mut [BookItem], accumulator: &mut Vec<Chap
             accumulator.push(ChapterRecord {
                 name,
                 content,
-                path,
+                path: if source_path.is_some() {
+                    source_path
+                } else {
+                    path
+                },
             });
             all_chapter_records(sub_items, accumulator);
         }
